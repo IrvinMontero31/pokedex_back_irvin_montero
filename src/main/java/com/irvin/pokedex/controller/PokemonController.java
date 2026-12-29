@@ -6,7 +6,7 @@ import com.irvin.pokedex.service.PokemonService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
+import com.irvin.pokedex.dto.NivelRequest;
 import java.util.List;
 
 @RestController
@@ -29,4 +29,11 @@ public class PokemonController {
     public PokemonResponse registrar(@Valid @RequestBody PokemonRequest datos) {
         return pokemonService.registrar(datos);
     }
+
+        @PatchMapping("/{id}/nivel")
+    public PokemonResponse actualizarNivel(@PathVariable Long id,
+                                           @Valid @RequestBody NivelRequest datos) {
+        return pokemonService.actualizarNivel(id, datos.nivel());
+    }
+    
 }
