@@ -12,7 +12,7 @@
     <relativePath/>
   </parent>
 
-  <!-- Datos de tu proyecto -->
+  <!-- Datos del proyecto -->
   <groupId>com.irvin</groupId>
   <artifactId>pokedex_back_irvin_montero</artifactId>
   <version>0.0.1-SNAPSHOT</version>
@@ -21,25 +21,39 @@
     <java.version>17</java.version>
   </properties>
 
-  <!-- Librerías que usa el proyecto -->
   <dependencies>
+    <!-- Endpoints REST -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
+
+    <!-- Conexión entre clases Java y tablas -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-data-jpa</artifactId>
     </dependency>
+
+    <!-- Validación de campos obligatorios -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-validation</artifactId>
     </dependency>
+
+    <!-- Migraciones de la base de datos -->
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-database-postgresql</artifactId>
+    </dependency>
+
+    <!-- Conector de PostgreSQL -->
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
       <scope>runtime</scope>
     </dependency>
+
+    <!-- Pruebas unitarias -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
