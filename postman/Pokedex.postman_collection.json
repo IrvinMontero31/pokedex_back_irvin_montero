@@ -1,0 +1,161 @@
+{
+  "info": {
+    "_postman_id": "08663bde-37f5-4d58-a09f-78526199362a",
+    "name": "Pokédex",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56287612",
+    "_collection_link": "https://go.postman.co/collection/56287612-08663bde-37f5-4d58-a09f-78526199362a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar Pokémon",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/pokemon",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pokemon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Registrar Pokémon",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"Lapras\",\r\n  \"tipo\": \"Agua\",\r\n  \"tipoSecundario\": \"Hielo\",\r\n  \"nivel\": 40,\r\n  \"hpMax\": 180,\r\n  \"imagen\": \"\",\r\n  \"descripcion\": \"Pokémon transporte. Lleva a las personas sobre su lomo a través del mar.\",\r\n  \"entrenadorId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/pokemon",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pokemon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Registrar con datos inválidos",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"tipo\": \"Agua\",\r\n  \"tipoSecundario\": \"Hielo\",\r\n  \"nivel\": 101,\r\n  \"hpMax\": 180,\r\n  \"imagen\": \"assets/pokemon/lapras.png\",\r\n  \"descripcion\": \"Pokémon transporte. Lleva a las personas sobre su lomo a través del mar.\",\r\n  \"entrenadorId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/pokemon",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pokemon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Editar nivel Pokemon",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nivel\": 15\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/pokemon/1/nivel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pokemon",
+            "1",
+            "nivel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Pokemon",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/pokemon/20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "pokemon",
+            "20"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar entrenadores",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/entrenadores",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "entrenadores"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
