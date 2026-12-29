@@ -7,7 +7,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -40,4 +40,11 @@ public class ManejadorErrores {
     public ErrorResponse noEncontrado(RecursoNoEncontradoException ex) {
         return new ErrorResponse(404, ex.getMessage(), Map.of());
     }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse tipoIncorrecto(MethodArgumentTypeMismatchException ex) {
+        return new ErrorResponse(400, "El valor de '" + ex.getName() + "' no es válido", Map.of());
+    }
+
 }

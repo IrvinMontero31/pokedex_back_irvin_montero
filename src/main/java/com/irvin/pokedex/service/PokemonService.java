@@ -72,7 +72,16 @@ public class PokemonService {
         pokemon.setNivel(nivel);
         return PokemonResponse.desde(pokemon);
     }
-    
+
+        @Transactional
+    public void eliminar(Long id) {
+        Pokemon pokemon = pokemonRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "No existe el Pokémon con id " + id));
+
+        pokemonRepository.delete(pokemon);
+    }
+
     private String limpiar(String texto) {
         return texto == null || texto.isBlank() ? null : texto.trim();
     }

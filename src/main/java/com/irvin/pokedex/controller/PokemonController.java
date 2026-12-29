@@ -35,5 +35,11 @@ public class PokemonController {
                                            @Valid @RequestBody NivelRequest datos) {
         return pokemonService.actualizarNivel(id, datos.nivel());
     }
-    
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable Long id) {
+        pokemonService.eliminar(id);
+    }
+
 }
