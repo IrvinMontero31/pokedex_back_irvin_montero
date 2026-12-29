@@ -1,0 +1,1 @@
+ALTER TABLE pokemon ADD COLUMN descripcion VARCHAR(500);
