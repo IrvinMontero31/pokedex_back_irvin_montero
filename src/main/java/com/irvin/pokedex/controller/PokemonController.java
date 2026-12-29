@@ -1,10 +1,11 @@
 package com.irvin.pokedex.controller;
 
+import com.irvin.pokedex.dto.PokemonRequest;
 import com.irvin.pokedex.dto.PokemonResponse;
 import com.irvin.pokedex.service.PokemonService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +22,11 @@ public class PokemonController {
     @GetMapping
     public List<PokemonResponse> listar() {
         return pokemonService.listar();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public PokemonResponse registrar(@Valid @RequestBody PokemonRequest datos) {
+        return pokemonService.registrar(datos);
     }
 }
